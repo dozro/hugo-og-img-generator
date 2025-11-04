@@ -1,0 +1,76 @@
+{{/* Generate opengraph image */}}
+{{- if .IsPage -}}
+  {{ $base := resources.Get "internal/og_base.png" }}
+  {{ $base := $base.Resize "1200x613"}}
+  {{ $mediumFont := resources.Get "internal/fonts/StoryScript/StoryScript-Regular.ttf"}}
+  {{ $overlay := resources.Get .Site.Params.avatarURL }}
+  {{ $scaledOverlay := $overlay.Resize "500x" }} 
+  {{ $img := $base.Filter (images.Overlay $scaledOverlay 0 0)}}
+  {{ $img := $img.Filter (images.Text .Site.Title (dict
+    "color" "#000000"
+    "size" 150
+    "linespacing" 1
+    "x" 550
+    "y" 100
+    "font" $mediumFont
+    "anchor" "top"
+    "align" "center"
+  ))}}
+  {{ $img = $img.Filter (images.Text .Page.Title (dict
+    "color" "#000000"
+    "size" 100
+    "linespacing" 1
+    "x" 600
+    "y" 350
+    "font" $mediumFont
+    "anchor" "top"
+    "align" "center"
+  ))}} 
+  {{ $img = resources.Copy (path.Join .Page.RelPermalink "og.png") $img }}
+  <meta property="og:image" content="{{$img.Permalink}}">
+  <meta property="og:image:width" content="{{$img.Width}}" />
+  <meta property="og:image:height" content="{{$img.Height}}" />
+
+  <!-- Twitter metadata (used by other websites as well) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ .Title }}" />
+  <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}"/>
+  <meta name="twitter:image" content="{{$img.Permalink}}" />
+{{ else if .IsSection }}
+  {{ $base := resources.Get "internal/og_base.png" }}
+  {{ $base := $base.Resize "1200x613"}}
+  {{ $mediumFont := resources.Get "internal/fonts/StoryScript/StoryScript-Regular.ttf"}}
+  {{ $overlay := resources.Get .Site.Params.avatarURL }}
+  {{ $scaledOverlay := $overlay.Resize "500x" }} 
+  {{ $img := $base.Filter (images.Overlay $scaledOverlay 0 0)}}
+  {{ $img := $img.Filter (images.Text .Site.Title (dict
+    "color" "#000000"
+    "size" 150
+    "linespacing" 1
+    "x" 550
+    "y" 100
+    "font" $mediumFont
+    "anchor" "top"
+    "align" "center"
+  ))}}
+  {{ $img = $img.Filter (images.Text .Page.Title (dict
+    "color" "#000000"
+    "size" 100
+    "linespacing" 1
+    "x" 600
+    "y" 350
+    "font" $mediumFont
+    "anchor" "top"
+    "align" "center"
+  ))}} 
+  {{ $img = resources.Copy (path.Join .Page.RelPermalink "og.png") $img }}
+  <meta property="og:image" content="{{$img.Permalink}}">
+  <meta property="og:image:width" content="{{$img.Width}}" />
+  <meta property="og:image:height" content="{{$img.Height}}" />
+
+  <!-- Twitter metadata (used by other websites as well) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ .Title }}" />
+  <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}"/>
+  <meta name="twitter:image" content="{{$img.Permalink}}" />
+{{ end }}
