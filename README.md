@@ -2,8 +2,10 @@
 
 ## License Notice
 
+TLDR: This project includes the StoryScript-Regular font, which is licensed separately under the SIL Open Font License 1.1. The inclusion of this font does not affect the Apache 2.0 license of the rest of the project. Redistribution of this project includes the font under its original OFL license.
+
 The font `StoryScript-Regular` is licensed under the SIL Open Font License (OFL) Version 1.1.  
-The font is *redistributed* (but unmodified) in this repository and the full license text is included here:  
+The font is *redistributed unmodified* in this repository and the full license text is included here:  
 [assets/internal/fonts/StoryScript/OFL.txt](./assets/internal/fonts/StoryScript/OFL.txt).
 
 *Note for if you decide to fork this project: Any modifications to this font must be renamed and remain under the OFL.*
