@@ -7,6 +7,8 @@
   {{ $overlay := resources.Get .Site.Params.avatarURL }}
   {{ $scaledOverlay := $overlay.Resize "500x" }} 
   {{ $img := $base.Filter (images.Overlay $scaledOverlay 0 0)}}
+  {{ else }}
+  {{ $img := $base }}
   {{ end }}
   {{ $img := $img.Filter (images.Text .Site.Title (dict
     "color" "#000000"
@@ -46,6 +48,8 @@
   {{ $overlay := resources.Get .Site.Params.avatarURL }}
   {{ $scaledOverlay := $overlay.Resize "500x" }} 
   {{ $img := $base.Filter (images.Overlay $scaledOverlay 0 0)}}
+  {{ else }}
+  {{ $img := $base }}
   {{ end }}
   {{ $img := $img.Filter (images.Text .Site.Title (dict
     "color" "#000000"
