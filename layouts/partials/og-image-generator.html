@@ -30,7 +30,11 @@
     "align" "center"
   ))}} 
   {{ $img = resources.Copy (path.Join .Page.RelPermalink "og.png") $img }}
-  <meta property="og:image" content="{{$img.Permalink}}">
+  {{ $imgLink := $img.Permalink }}
+  {{ if .Site.Params.og.imageBaseURL }}
+    {{ $imgLink = printf "%s%s" .Site.Params.og.imageBaseURL (replace $img.RelPermalink "^/" "") }}
+  {{ end }}
+  <meta property="og:image" content="{{$imgLink}}">
   <meta property="og:image:width" content="{{$img.Width}}" />
   <meta property="og:image:height" content="{{$img.Height}}" />
 
@@ -70,6 +74,11 @@
     "align" "center"
   ))}} 
   {{ $img = resources.Copy (path.Join .Page.RelPermalink "og.png") $img }}
+  {{ $imgLink := $img.Permalink }}
+  {{ if .Site.Params.og.imageBaseURL }}
+    {{ $imgLink = printf "%s%s" .Site.Params.og.imageBaseURL (replace $img.RelPermalink "^/" "") }}
+  {{ end }}
+  <meta property="og:image" content="{{$imgLink}}">
   <meta property="og:image" content="{{$img.Permalink}}">
   <meta property="og:image:width" content="{{$img.Width}}" />
   <meta property="og:image:height" content="{{$img.Height}}" />
