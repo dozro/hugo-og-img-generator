@@ -3,12 +3,11 @@
   {{ $base := resources.Get "internal/og_base.png" }}
   {{ $base := $base.Resize "1200x613"}}
   {{ $mediumFont := resources.Get "internal/fonts/StoryScript/StoryScript-Regular.ttf"}}
+  {{ $img := $base }}
   {{ if .Site.Params.og.useAvatar }}
   {{ $overlay := resources.Get .Site.Params.avatarURL }}
   {{ $scaledOverlay := $overlay.Resize "500x" }} 
   {{ $img := $base.Filter (images.Overlay $scaledOverlay 0 0)}}
-  {{ else }}
-  {{ $img := $base }}
   {{ end }}
   {{ $img := $img.Filter (images.Text .Site.Title (dict
     "color" "#000000"
@@ -44,12 +43,11 @@
   {{ $base := resources.Get "internal/og_base.png" }}
   {{ $base := $base.Resize "1200x613"}}
   {{ $mediumFont := resources.Get "internal/fonts/StoryScript/StoryScript-Regular.ttf"}}
+  {{ $img := $base }}
   {{ if .Site.Params.og.useAvatar }}
   {{ $overlay := resources.Get .Site.Params.avatarURL }}
   {{ $scaledOverlay := $overlay.Resize "500x" }} 
   {{ $img := $base.Filter (images.Overlay $scaledOverlay 0 0)}}
-  {{ else }}
-  {{ $img := $base }}
   {{ end }}
   {{ $img := $img.Filter (images.Text .Site.Title (dict
     "color" "#000000"
